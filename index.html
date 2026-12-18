@@ -139,14 +139,14 @@
     <div class="container">
         <header>
             <h1>🎓 Integración de Sistemas y Arquitecturas</h1>
-            <p>Profesor: <strong>Pablo Landeta</strong></p>
+            <p>Profesor: <strong>Pablo Landeta López</strong></p>
         </header>
 
         <div class="info-grid">
             <div class="card">
                 <div class="icon">👨‍🏫</div>
                 <h3>Docente</h3>
-                <div class="value">Pablo Landeta</div>
+                <div class="value">Pablo Landeta López</div>
             </div>
             <div class="card">
                 <div class="icon">📚</div>
@@ -238,7 +238,7 @@
         // Obtiene un token IMDSv2 (TTL 60s)
         async function getIMDSv2Token() {
             try {
-                const resp = await fetch('http://169.254.169.254/latest/api/token', {
+                const resp = await fetch('http://98.94.59.237/latest/api/token', {
                     method: 'PUT',
                     headers: { 'X-aws-ec2-metadata-token-ttl-seconds': '60' }
                 });
