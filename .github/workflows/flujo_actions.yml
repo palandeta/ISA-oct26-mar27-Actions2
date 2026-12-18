@@ -1,0 +1,22 @@
+name: Workflow  to EC2 Pablo
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    name: Desplegar a EC2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Revisar código
+        uses: actions/checkout@v2
+
+      - name: Desplegar al servidor
+        uses: easingthemes/ssh-deploy@main
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.HOST_DNS }}
+          REMOTE_USER: ${{ secrets.USERNAME }}
+          TARGET: ${{ secrets.TARGET_DIR }}
