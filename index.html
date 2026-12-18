@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integración de Sistemas y Arquitecturas | Pablo Landeta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .card .value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .aws-section {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .aws-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .status.loading { background: #fbbf24; color: #000; }
+        .status.success { background: #10b981; color: #fff; }
+        .status.error   { background: #ef4444; color: #fff; }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Integración de Sistemas y Arquitecturas</h1>
+            <p>Profesor: <strong>Pablo Landeta</strong></p>
+        </header>
+
+        <div class="info-grid">
+            <div class="card">
+                <div class="icon">👨‍🏫</div>
+                <h3>Docente</h3>
+                <div class="value">Pablo Landeta</div>
+            </div>
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>Asignatura</h3>
+                <div class="value">Integración de Sistemas y Arquitecturas</div>
+            </div>
+            <div class="card">
+                <div class="icon">📅</div>
+                <h3>Fecha</h3>
+                <div class="value" id="fecha">—</div>
+            </div>
+        </div>
+
+        <div class="aws-section">
+            <h2>
+                ☁️ Información de la Instancia AWS
+                <span class="status loading" id="status">Cargando...</span>
+            </h2>
+            <div class="info-grid">
+                <div class="card">
+                    <div class="icon">🖥️</div>
+                    <h3>Hostname</h3>
+                    <div class="value" id="hostname">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">🆔</div>
+                    <h3>Instance ID</h3>
+                    <div class="value" id="instance-id">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">🌐</div>
+                    <h3>IP Pública</h3>
+                    <div class="value" id="public-ip">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">🔒</div>
+                    <h3>IP Privada</h3>
+                    <div class="value" id="local-ip">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">📍</div>
+                    <h3>Zona de Disponibilidad</h3>
+                    <div class="value" id="az">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">🗺️</div>
+                    <h3>Región</h3>
+                    <div class="value" id="region">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">⚙️</div>
+                    <h3>Tipo de Instancia</h3>
+                    <div class="value" id="instance-type">—</div>
+                </div>
+                <div class="card">
+                    <div class="icon">💿</div>
+                    <h3>AMI ID</h3>
+                    <div class="value" id="ami-id">—</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Desplegado en AWS EC2 · Metadata Service (IMDSv2)</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fecha actual en español
+        const fechaEl = document.getElementById('fecha');
+        const hoy = new Date();
+        const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        fechaEl.textContent = hoy.toLocaleDateString('es-ES', opciones);
+
+        // Configuración IMDS de AWS
+        const IMDS_BASE = 'http://169.254.169.254/latest/meta-data';
+        const statusEl = document.getElementById('status');
+
+        const campos = {
+            'hostname':      'hostname',
+            'instance-id':   'instance-id',
+            'public-ip':     'public-ipv4',
+            'local-ip':      'local-ipv4',
+            'az':            'placement/availability-zone',
+            'instance-type': 'instance-type',
+            'ami-id':        'ami-id'
+        };
+
+        // Obtiene un token IMDSv2 (TTL 60s)
+        async function getIMDSv2Token() {
+            try {
+                const resp = await fetch('http://169.254.169.254/latest/api/token', {
+                    method: 'PUT',
+                    headers: { 'X-aws-ec2-metadata-token-ttl-seconds': '60' }
+                });
+                if (!resp.ok) throw new Error('Token no disponible');
+                return await resp.text();
+            } catch (e) {
+                return null; // IMDSv1 o entorno no-AWS
+            }
+        }
+
+        // Obtiene un valor del metadata service
+        async function getMetadata(path, token) {
+            const headers = {};
+            if (token) headers['X-aws-ec2-metadata-token'] = token;
+            const resp = await fetch(`${IMDS_BASE}/${path}`, { headers });
+            if (!resp.ok) throw new Error(`No se pudo obtener ${path}`);
+            return await resp.text();
+        }
+
+        // Carga todos los datos
+        async function cargarDatosAWS() {
+            const token = await getIMDSv2Token();
+            let exito = 0, fallos = 0;
+
+            const promesas = Object.entries(campos).map(async ([id, path]) => {
+                try {
+                    const valor = await getMetadata(path, token);
+                    document.getElementById(id).textContent = valor;
+                    exito++;
+                } catch (err) {
+                    document.getElementById(id).textContent = 'No disponible';
+                    fallos++;
+                }
+            });
+
+            await Promise.all(promesas);
+
+            // La región se deriva de la AZ (quitando la última letra)
+            const az = document.getElementById('az').textContent;
+            if (az && az !== 'No disponible') {
+                document.getElementById('region').textContent = az.slice(0, -1);
+            }
+
+            if (fallos === Object.keys(campos).length) {
+                statusEl.textContent = '⚠️ No es EC2';
+                statusEl.className = 'status error';
+            } else {
+                statusEl.textContent = '✓ Conectado';
+                statusEl.className = 'status success';
+            }
+        }
+
+        cargarDatosAWS();
+    </script>
+</body>
+</html>
